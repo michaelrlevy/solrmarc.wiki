@@ -5,7 +5,8 @@
 - [Different Solr Versions](https://github.com/solrmarc/solrmarc/wiki/Work-with-Different-Versions-of-Solr)
 
 ###Running SolrMarc
-- [Running SolrMarc](https://github.com/solrmarc/solrmarc/wiki/Running-SolrMarc)
+- [Command line options](https://github.com/solrmarc/solrmarc/wiki/Command-line-options)
+- [Other Command line options](https://github.com/solrmarc/solrmarc/wiki/Other-command-line-options)
 
 ###Developing SolrMarc
 - [Code Primer](https://github.com/solrmarc/solrmarc/wiki/Code-Primer)
