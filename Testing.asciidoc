@@ -1,22 +1,25 @@
-## Data-driven testing vie indextest.txt ##
+## Data-driven testing via indextest.txt ##
 
-The tests and expected results are in a file called indextest.txt that lives in your the test/data folder.  The tests are run via an ant target "test" which looks for the indextest.txt file in your site's test/data directory.  Test data is run through the SolrMarc indexing code up to the point where the Solr document is about to be created.
+Any changes, extensions, patches and bug fixes made to SolrMarc should be accompanied by one or more automated tests to ensure that the desired results are produced, and that subsequent changes do not inadvertently break that functionality.  One easy way to create such tests is through the data-driven test class ParameterizedIndexTest.
+
+The data defining each test and the expected results for that test are in a file called indextest.txt that lives in the test/data folder.  The tests are run via an ant target "test" which reads the indextest.txt file in the test/data directory and extracts the test data for each defined test.  Then for each test it builds a MultiValuedIndexer object, reads the specified test MARC record, runs that indexer on that record and compares the result produced to the expected value.
 
 Steps:
 
-  1. Configure the SolrMarc program for your site.  (See GettingStarted)
-  1. Make sure you have known MaRC records in your created test/data/records folder.
-    * you can use any of the test data provided in the SolrMarc project, or provide your own.
-  1. Add set of lines to the indextest.txt file in the test/data folder.  Each test is a line in the file; for an example, see UvaBlacklight/test/data/indextest.txt.
+  1. Clone the SolrMarc project locally.
+  1. Make sure the existing tests run by the command:  > ant test
+  1. Add set of lines to the indextest.txt file in the test/data folder.  
+  * you can use any of the test data provided in the SolrMarc project, or provide your own.
 
-  * each set of lines specifies the index specification to test, the record to use for the test, an optional set of additional properties, and the expected result.
+  * each set of lines specifies the index specification to test, the record to use for the test, an optional set of additional properties, and the expected result (which must be the last value)
   * for example:
 
     record: u60.mrc
     indexSpec: 999i
     expect: X000872036|X000872037
 
-
+  This example will pass the index specification "999i" to the parser to build a MultiValuedIndexer object, then read the MARC record file u60.mrc, and extract the first record from that file.  That record is the passed to the indexer object which (in this case) extracts the two values for the 999i subfield and compares that against the expected result.
+  
 > Run the tests with the ant "test" target. Two ways you can do this:
     * From the command line, from the top level directory of the SolrMarc project, type
 > > > `ant test`
