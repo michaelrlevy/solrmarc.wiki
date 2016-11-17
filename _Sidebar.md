@@ -11,3 +11,4 @@
 
 ###Developing SolrMarc
 - [Code Primer](https://github.com/solrmarc/solrmarc/wiki/Code-Primer)
+- [Testing](https://github.com/solrmarc/solrmarc/wiki/Testing)
