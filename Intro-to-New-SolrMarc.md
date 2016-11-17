@@ -1,6 +1,5 @@
 
-
-This is a completely re-written SolrMarc. It was started from code written by Oliver Obenland, who devised the design and wrote the initial code around which this re-write was built.
+This is a completely re-written implementation SolrMarc. It was started from code written by Oliver Obenland, who devised the design and wrote the initial code around which this re-write was built.
 
 The goal of the design is a program which operates much the same as the earlier versions of SolrMarc, including being able to process index specifications that worked with previous versions and produce substantially the same Solr records. But with the further goals of operating much faster and supporting a richer superset of features in the index specification language.
 
