@@ -7,6 +7,7 @@
 ###Running SolrMarc
 - [Command line options](https://github.com/solrmarc/solrmarc/wiki/Command-line-options)
 - [Other Command line options](https://github.com/solrmarc/solrmarc/wiki/Other-command-line-options)
+- [marcreader.properties](https://github.com/solrmarc/solrmarc/wiki/marcreader.properties)
 
 ###Developing SolrMarc
 - [Code Primer](https://github.com/solrmarc/solrmarc/wiki/Code-Primer)
