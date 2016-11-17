@@ -11,11 +11,11 @@ The Top-level classes that run SolrMarc are in the package org.solrmarc.driver
 
  - ThreadedIndexer.java -- The multi-threaded, producer-consumer implementation of the Indexer class, AKA where the magic happens.
 
- - MarcReaderThread.java -- Used by ThreadedIndexer.  Reads records, puts them in a queue.
+ - MarcReaderThread.java -- Used by ThreadedIndexer.  Reads records, puts them in the readQ queue.
 
- - IndexerWorker.java --  Used by ThreadedIndexer.  Takes a records from a queue, processes the index specifications to produce a SolrInputDocument, puts that in a queue.
+ - IndexerWorker.java --  Used by ThreadedIndexer.  Takes a record from the readQ queue, processes the index specifications to produce a SolrInputDocument, puts that in docQ queue.
 
- - ChunkIndexerWorker.java -- Used by ThreadedIndexer.  Takes a chunk of SolrInputDocuments from a queue, send them to Solr.
+ - ChunkIndexerWorker.java -- Used by ThreadedIndexer.  Takes a chunk of SolrInputDocuments from the docQ queue, send them to Solr.
 
  - RecordAndDoc.java   --   Used by the Indexing Queues, consists of a Record and a SolrInputDocument.
 
@@ -31,10 +31,10 @@ The heart of the index specification processing in in the package  org.solrmarc.
  - VerboseSymbolFactory.java   -- Used by the parser and scanner in debug mode.
  - FullConditionalParser.java  -- generated Java code for the LALR parser.
  - FullConditionalScanner.java -- generated Java code for the JFlex tokenizer.
- - FullSym.java                -- Used by the parser and scanner.
+ - FullSym.java                -- generated Java code used by the parser and scanner.
 
  - IndexerSpecException.java   --  A runtime exception that can be used to indicate a problem with the Index Specification
 
  - AbstractValueIndexer.java   --  The abstract class created by the ValueIndexerFactory for each Index Specification.
- - MultiValueIndexer.java      --  The concrete implementation of AbstractValueIndexer, consists of a MultiValue Extractor, zero or more multivalue maps, plus a multivalue collector.
+ - MultiValueIndexer.java      --  The concrete implementation of AbstractValueIndexer, consists of a MultiValue Extractor, zero or more MultiValue maps, plus a MultiValue collector.
 
