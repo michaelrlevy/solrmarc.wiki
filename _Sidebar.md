@@ -8,6 +8,7 @@
 - [Command line options](https://github.com/solrmarc/solrmarc/wiki/Command-line-options)
 - [Other Command line options](https://github.com/solrmarc/solrmarc/wiki/Other-command-line-options)
 - [marcreader.properties](https://github.com/solrmarc/solrmarc/wiki/marcreader.properties)
+- [Logging via log4j](https://github.com/solrmarc/solrmarc/wiki/Logging-via-Log4j)
 
 ###Developing SolrMarc
 - [Code Primer](https://github.com/solrmarc/solrmarc/wiki/Code-Primer)
