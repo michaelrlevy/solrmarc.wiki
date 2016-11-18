@@ -7,6 +7,7 @@
 ###Running SolrMarc
 - [Command line options](https://github.com/solrmarc/solrmarc/wiki/Command-line-options)
 - [Other Command line options](https://github.com/solrmarc/solrmarc/wiki/Other-command-line-options)
+- [Reading Marc records](https://github.com/solrmarc/solrmarc/wiki/Reading-MARC-record-files)
 - [marcreader.properties](https://github.com/solrmarc/solrmarc/wiki/marcreader.properties)
 - [Logging via log4j](https://github.com/solrmarc/solrmarc/wiki/Logging-via-Log4j)
 
