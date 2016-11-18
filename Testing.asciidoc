@@ -45,7 +45,14 @@ Similarly rather than directly giving the indexSpec that is to be tested you can
 
 which will process the entire index specification file `oclc_pattern_map_test.properties` and use the field definition `oclc_num` to run the test.
 
-Lastly the expected results are specified all on one line.  If the test should return multiple values, they should be listed separated by the vertical bar character "|" .  By default the test merely expects the set of values returned to match those specified in any order.  If order is important, then you can do something not yet defined.
+Lastly the expected results are specified all on one line.  If the test should return multiple values, they should be listed separated by the vertical bar character "|" .  By default the test merely expects the set of values returned to match those specified in any order.  If order is important, then you can place the special string *ordered* at the start of the expected value as shown in the following example:
+
+    #32 test sorted results
+    record: demoRecs.mrc(u6867336)
+    indexSpec: 650a, sort(str, asc)
+    expected:*ordered*Battles|Families|Northmen|Vikings
+
+Not even though this test returns four values, the *ordered* specification only occurs once at the start.
 
 Run the tests with the ant "test" target. Two ways you can do this:
      From the command line, from the top level directory of the SolrMarc project, type
