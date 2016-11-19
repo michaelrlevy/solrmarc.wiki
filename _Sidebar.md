@@ -4,6 +4,9 @@
 - [Compile Custom Methods](https://github.com/solrmarc/solrmarc/wiki/Compile-User-supplied-Custom-Methods-at-Runtime)
 - [Different Solr Versions](https://github.com/solrmarc/solrmarc/wiki/Work-with-Different-Versions-of-Solr)
 
+###Installing & Configuring 
+- [Index Specification File](https://github.com/solrmarc/solrmarc/wiki/Index-Specification-File)
+
 ###Running SolrMarc
 - [Command line options](https://github.com/solrmarc/solrmarc/wiki/Command-line-options)
 - [Other Command line options](https://github.com/solrmarc/solrmarc/wiki/Other-command-line-options)
