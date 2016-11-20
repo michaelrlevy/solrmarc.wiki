@@ -8,7 +8,7 @@ The syntax for a conditional specification is to have a field based specificatio
 
 You can also combine several conditions using the boolean operators:  `&&` (for AND) and `||` (for OR)
 
-    publication_date = 260c:264c ? (ind2 == 1 || ind2 == 4)
+    publication_date = 264c ? (ind2 == 1 || ind2 == 4)
     subject_facet = 600[a-z] ? (ind2 != 7 || (ind2 == 7 && $2 matches "fast|lcsh|tgn|aat"))
     music_catagory_facet = 999a[0-1] ?($a matches "M.*" & $w = "LC")
 
@@ -21,3 +21,13 @@ this adds the contents of the `245 a` and `b` subfields only if the record is a 
     video_runtime = 008[18-20] ? (000[6] == "g" && [33] == 'v' && [18-20] matches "[ 0-9][ 0-9][0-9]")
 
 This will check whether an item is a video (with character 6 of the leader being "g" and position 33 of field 008 being 'v') if it is, it will check characters 18 through 20 of field 008, and if they are numeric, extract the value as the runtime of the video.
+
+Lastly, note that the following specification only applies the condition to the second field specification:
+
+     publication_date = 260c:264c ? (ind2 == 1 || ind2 == 4)
+
+If you want to have the same conditional expression be applied to several field specifications, you can group the field specifications inside curly braces followed by the conditional expression.
+
+     subject_text = {600[a-z]:650[a-z]}?(ind2!=7||(ind2 == 7 && $2 matches "fast|lcsh|tgn|aat"))
+
+this checks whether a given subject corresponds to a desired subject classification scheme.
