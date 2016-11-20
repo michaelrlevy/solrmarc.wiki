@@ -11,19 +11,14 @@ A field specification consists of a three-digit string (000 – 999) optionally 
   * **multiple letters after the field**, e.g. `100abcdq` - for each occurrence of the field, all the indicated subfields, in order of occurrence in the Marc record, will be concatenated into a single value.  Each occurrence of the Marc field will create separate instance of the Solr field in the Solr document.
 
   * **square brackets containing digit pattern** for a fixed length field (i.e. leader, 001-009), , e.g. `008[35-37]` or `000[5]` - the digits in the brackets indicate the characters to be used as a value. The counting is 0-based: the first byte in the fixed field is 0.  `008[35-37]` will return the three character sequence at bytes 35,36,37 in the 008 field.  Each instance of the Marc field (e.g. for an 007, which is repeatable) will create a separate instance of the Solr field in the Solr document.
-> > NOTE: as of 2009-08-27, numbers will grab bytes for all fields, not just fixed fields.  This is intended to change to the behavior described.
 
   * **square brackets indicating a regular expression describing subfields** for a variable length field, , e.g. `110[a-z]` or `243[a-gk-s]`. for each occurrence of the field, all the indicated subfields, in order of occurrence in the Marc record, will be concatenated into a single value.  Each occurrence of the Marc field will create separate instance of the Solr field in the Solr document.
-> > NOTE: as of 2009-08-27, the distinction is letters vs. digits.  This intended to change to allow numeric subfields in the future.
-
-TODO: document specification of separator.
 
 There are additional ways to generate Solr fields from your MARC data explained below.
 
 ## Example Field Specifications ##
 
 `full_title_display = 245`
-
 
 > for _each_ MARC 245 field, concatenate _all subfield_ values, separated by a space, then add a field named full\_title\_display to the Solr document with the concatenated value.  Note that there is a single Solr field occurrence for each specified MARC _field_.
 
@@ -71,9 +66,7 @@ would produce:  all\_fruit\_text:apricot   and    all\_fruit\_text:apple banana 
 
 > This field specification states that characters 35 through 37 should be selected from _each_ 008 control field of the MARC record (which is where a three-letter encoding of the primary language of a bibliographic work is found.)  Additionally, _each_ occurrence of the _a_ and _d_ subfields of all 041 fields in the MARC record become individual Solr fields named language\_facet in the Solr document.
 
-> Note that a second parameter is present on the field specification entry: `language_map.properties`.  If this optional parameter is present, once the set of strings is created for all of the fields and subfields specified in the first parameter, the entire set is translated using the translation map that is defined in the separate property file named `language_map.properties`, (which maps the three-letter abbreviations for languages to the full name of that language; Hence "eng" becomes "English," "fre" becomes "French," "chp" becomes "Chipewyan," and "peo" becomes the ever-popular "Old Persian (ca. 600-400 B.C.)."  The details of how to define a translation map is covered in the next section.
-
-> (Naomi doesn't believe this is true anymore - 2009-08-28:  you CANNOT specify 041ad in the field specification, each colon separated item can only reference a single field and subfield.)
+> Note that a second parameter is present on the field specification entry: `language_map.properties`.  If this optional parameter is present, once the set of strings is created for all of the fields and subfields specified in the first parameter, the entire set is translated using the translation map that is defined in the separate property file named `language_map.properties`, (which maps the three-letter abbreviations for languages to the full name of that language; Hence "eng" becomes "English," "fre" becomes "French," "chp" becomes "Chipewyan," and "peo" becomes the ever-popular "Old Persian (ca. 600-400 B.C.)."  The details of how to define a translation map is covered in the next section
 
 `broad_format_facet = 000[6]:007[0], format_maps.properties(broad_format), first`
 
