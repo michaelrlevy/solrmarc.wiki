@@ -8,6 +8,9 @@
 - [Index Specification File](https://github.com/solrmarc/solrmarc/wiki/Index-Specification-File)
 - [Field based specifications](https://github.com/solrmarc/solrmarc/wiki/Basic-field-based-extraction-specifications)
 - [Conditional specifications](https://github.com/solrmarc/solrmarc/wiki/Conditional-Specifications)
+- [Mapping values](https://github.com/solrmarc/solrmarc/wiki/Translation-maps)
+- [Specification Modifiers](https://github.com/solrmarc/solrmarc/wiki/Specification-Modifiers)
+- [Defining/Using Custom Methods](https://github.com/solrmarc/solrmarc/wiki/Defining-and-Using-Custom-Methods)
 
 ###Running SolrMarc
 - [Command line options](https://github.com/solrmarc/solrmarc/wiki/Command-line-options)
