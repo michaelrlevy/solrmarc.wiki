@@ -28,8 +28,6 @@ If you need to define several values of a single Solr field in this way, you can
 
 To include the entire contents of the MARC record that is being indexed in the Solr index use one of the following special purpose index specifications:
 
-fullrecord = "xml"|"raw"|"json"|"json2"|"text"|"FullRecordAs"[A-Za-z0-9]*
-
     marc_display = raw  
     marc_display = FullRecordAsMARC
 
@@ -68,4 +66,4 @@ More details of how to create a custom method and how to reference it in an inde
 
 ### Field based extraction specifications
 
-If the value after the equals sign is not one of these special cases entries, it is assumed to be a list of MARC fields from which to extract the data to use for the index field.  Details of how to create these specification can be found on [this Wiki page]()
+If the value after the equals sign is not one of these special cases entries, it is assumed to be a list of MARC fields from which to extract the data to use for the index field.  Details of how to create these specification can be found on [this Wiki page](https://github.com/solrmarc/solrmarc/wiki/Basic-field-based-extraction-specifications)
