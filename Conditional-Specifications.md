@@ -12,3 +12,10 @@ You can also combine several conditions using the boolean operators:  && (for AN
     subject_facet = 600[a-z] ? (ind2 != 7 || (ind2 == 7 && $2 matches "fast|lcsh|tgn|aat"))
     music_catagory_facet = 999a[0-1] ?($a matches "M.*" & $w = "LC")
 
+The condition can also reference a different data field or control field in the same record.
+
+    journal_title_sort_facet = 245ab ? (000[7] == 's' )
+
+this adds the contents of the 245 a and b subfields only if the record is a journal (as indicated by character position 7 of the leader being the letter 's')
+
+    video_runtime_display = 008[18-20] ? (000[6] == "g" && ([33] == 'v' || 007[0] == 'v') && [18-20] matches "[ 0-9][ 0-9][0-9]")
