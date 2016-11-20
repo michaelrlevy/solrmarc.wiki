@@ -32,19 +32,23 @@ fullrecord = "xml"|"raw"|"json"|"json2"|"text"|"FullRecordAs"[A-Za-z0-9]*
 
     marc_display = raw  
     marc_display = FullRecordAsMARC 
-        specifies that the entire MARC record should be added in the standard MARC binary form (ISO 2709).
+        specifies that the entire MARC record should be added in the standard MARC 
+        binary form (ISO 2709).
 
     marc_display = xml
     marc_display = FullRecordAsXML
-        specifies that the entire MARC record should be added encoded using the MARCXML standard.
+        specifies that the entire MARC record should be added encoded using the 
+        MARCXML standard.
 
     marc_display = text
     marc_display = FullRecordAsText
-        specifies that the entire MARC record should be translated to a readable format, and stored, (with <br/> tags being inserted in place of newline characters.
+        specifies that the entire MARC record should be translated to a readable 
+        format, and stored, (with <br/> tags being inserted in place of newline characters.
 
     marc_display = json
     marc_display = FullRecordAsJSON
-        specifies that the entire MARC record should be added encoded using the [MARCinJSON](https://rossfsinger.com/blog/2010/09/a-proposal-to-serialize-marc-in-json/) standard.
+        specifies that the entire MARC record should be added encoded using the 
+        [MARCinJSON](https://rossfsinger.com/blog/2010/09/a-proposal-to-serialize-marc-in-json/) standard.
 
 ### Date indexed
 A similar special purpose index specification can be used to record the date the record is indexed as a field in the Solr index.  The date that is used is computed once as a batch of records is being read, and that value (formatted as yyyymmddhhmm ) will be used for all of the records in the batch.
