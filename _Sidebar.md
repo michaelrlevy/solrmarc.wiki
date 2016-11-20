@@ -6,6 +6,7 @@
 
 ###Installing & Configuring 
 - [Index Specification File](https://github.com/solrmarc/solrmarc/wiki/Index-Specification-File)
+- [Field based specifications](https://github.com/solrmarc/solrmarc/wiki/Basic-field-based-extraction-specifications)
 
 ###Running SolrMarc
 - [Command line options](https://github.com/solrmarc/solrmarc/wiki/Command-line-options)
