@@ -18,6 +18,6 @@ The condition can also reference a different data field or control field in the 
 
 this adds the contents of the `245 a` and `b` subfields only if the record is a journal (as indicated by character position 7 of the leader being the letter 's')
 
-    video_runtime_display = 008[18-20] ? (000[6] == "g" && [33] == 'v' && [18-20] matches "[ 0-9][ 0-9][0-9]")
+    video_runtime = 008[18-20] ? (000[6] == "g" && [33] == 'v' && [18-20] matches "[ 0-9][ 0-9][0-9]")
 
 This will check whether an item is a video (with character 6 of the leader being "g" and position 33 of field 008 being 'v') if it is, it will check characters 18 through 20 of field 008, and if they are numeric, extract the value as the runtime of the video.
