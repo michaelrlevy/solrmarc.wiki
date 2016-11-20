@@ -1,0 +1,1 @@
+One of the new features of this version of SolrMarc is conditional specifications, which specify that a particular value should only be included in the specified field of the Solr index if the provided condition evaluates as true.  This allows the creation of more complex index specifications that previously would have required a custom indexing method to implement.   
