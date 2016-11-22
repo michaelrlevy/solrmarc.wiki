@@ -12,7 +12,7 @@
 - [Mapping values](https://github.com/solrmarc/solrmarc/wiki/Translation-maps)
 - [Specification Modifiers](https://github.com/solrmarc/solrmarc/wiki/Specification-Modifiers)
 - [Using Custom Methods](https://github.com/solrmarc/solrmarc/wiki/Defining-and-Using-Custom-Methods)
-- [Pre-defined Custom Methods](https://github.com.solrmarc/solrmarc/wiki/Predefined-Custom-Methods)
+- [Pre-defined Custom Methods](https://github.com/solrmarc/solrmarc/wiki/Predefined-Custom-Methods)
 
 ###Running SolrMarc
 - [Command line options](https://github.com/solrmarc/solrmarc/wiki/Command-line-options)
