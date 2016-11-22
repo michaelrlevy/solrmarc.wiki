@@ -26,7 +26,7 @@ Lastly, note that the following specification only applies the condition to the 
 
      publication_date = 260c:264c ? (ind2 == 1 || ind2 == 4)
 
-If you want to have the same conditional expression be applied to several field specifications, you can group the field specifications inside curly braces followed by the conditional expression.
+If you want the same conditional expression to be applied to several field specifications, you can group the field specifications inside curly braces followed by the conditional expression.
 
      subject_text = {600[a-z]:650[a-z]}?(ind2!=7||(ind2 == 7 && $2 matches "fast|lcsh|tgn|aat"))
 
