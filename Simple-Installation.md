@@ -1,11 +1,11 @@
 The release contains a zip archive named simple_install_package_3.0.4.zip   The quickest way to get started with this new version of SolrMarc is to download that file and uncompress it.  Which will result in a directory structure like this:
 
-       +-- index_java 
-       |   +-- src
+       +-- index_java/ 
+       |   +-- src/
        |
-       +-- index_scripts
+       +-- index_scripts/
        |
-       +-- lib
+       +-- lib/
        |   +-- README_LIBS.txt
        |   +-- bsh-2.0b5.jar
        |   +-- fast-classpath-scanner-1.91.4.jar
@@ -16,9 +16,9 @@ The release contains a zip archive named simple_install_package_3.0.4.zip   The 
        |   +-- miglayout15-swing.jar
        |   +-- slf4j-log4j12-1.7.16.jar
        |
-       +-- lib_local
+       +-- lib_local/
        |
-       +-- translation_maps
+       +-- translation_maps/
        |
        +-- how_to_run.txt
        +-- index.properties
