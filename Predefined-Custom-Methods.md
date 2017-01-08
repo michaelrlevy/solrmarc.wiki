@@ -23,13 +23,13 @@ This page may get out of date - the most complete information can be found in th
 
 > ` author_person_search = custom, getAllSubfields(100[a-z]:700[a-z],  " ") `
 
-> This method is now entirely unnecessary.  To implement the two examples above you can do the following (respectively):
+ This method is now entirely unnecessary.  To implement the two examples above you can do the following (respectively):
 
 > ` author_person_search = 100:700
 
 > ` author_person_search = 100[a-z]:700[a-z]
 
-> Or if you need something other than the default subfield seperator of " " 
+ Or if you need something other than the default subfield seperator of " " 
 
 > ` author_person_search = 100[a-z]:700[a-z], join(" : ")
 
@@ -40,11 +40,11 @@ This page may get out of date - the most complete information can be found in th
 
 > For each MARC 245 field, concatenate all alphabetic subfield values, then add a field named full\_title\_display to the Solr document with the concatenated value.
 
-> Similarly this method is also mostly unnecessary. To implement the example above you can do the following:
+ Similarly this method is also mostly unnecessary. To implement the example above you can do the following:
 
 > `title_full_display = 245[a-z]`
 
-> It is possible that with a long list of fields from which you want all alphabetic subfields, this method _could_ be more concise, than the direct field specification.  
+ It is possible that with a long list of fields from which you want all alphabetic subfields, this method _could_ be more concise, than the direct field specification.  
 
 **getAllAlphaSubfields(fieldSpec, first|join|all)**:
 > As above, but using "first" "join" or "all" to indicate handling of multiple occurrences of field values
@@ -55,7 +55,7 @@ This page may get out of date - the most complete information can be found in th
 > "join" - all the values indicated by the !fieldSpec will be concatenated into a single value.
 > "all" - each value indicated by the fieldSpec will be a separate field in the Solr document.
 
-> This method simply should not be used any more. Since even custom methods allow the use of the `first` modifier, even if you decide that `getAllAlphaSubfields` more concisely expresses what you want, you can add the `first` operator to that:
+ This method simply should not be used any more. Since even custom methods allow the use of the `first` modifier, even if you decide that `getAllAlphaSubfields` more concisely expresses what you want, you can add the `first` operator to that:
 
 > `title_uniform_display = custom, getAllAlphaSubfields(130:240), first`
 
@@ -69,7 +69,7 @@ This page may get out of date - the most complete information can be found in th
 > For each MARC 651 and 691 field, concatenate all the subfields from a to u, in order of occurrence, and add a field to the Solr document named geographic\_search with the concatenated value.
 > Currently, the !fieldSpec may be one or more letters: it will not recognize regular expressions and it will include all alpha if there are no subfields specified.
 
-> Since direct field specifications now support regular expressions for the subfield specification, this method is no longer needed.  To implement the example above you can use the complement character class character to specify the subfields you _don't want_:
+ Since direct field specifications now support regular expressions for the subfield specification, this method is no longer needed.  To implement the example above you can use the complement character class character to specify the subfields you _don't want_:
 
 > `geographic_search = 651[^vxyz0-9]:691[^vxyz0-9]`
 
@@ -78,20 +78,21 @@ This page may get out of date - the most complete information can be found in th
 
 > `marc_text = custom, getAllSearchableFields(100, 900)`
 
-> There is not yet a simple direct field specification that can express what this method achieves. However the following method should be used, since this method returns one single String consisting of all the matching fields concatenated together, its possible that a phrase search will return an erroneous match across fields.
+ There is not yet a simple direct field specification that can express what this method achieves. However the following method should be used, since this method returns one single String consisting of all the matching fields concatenated together, its possible that a phrase search will return an erroneous match across fields.
 
 **getAllSearchableFieldsAsSet(lowerBound, upperBound)**:
 > retrieves the contents of all fields/subfields where the field tag is greater or equal to the lower bound parameter, and less than the upper bound parameter. This is useful for grabbing all data from all fields to put into a default, catch-all search field.  Usually you would want to specify 100 as the lower bound and 900 as the upper bound thusly:
 
 > `marc_text = custom, getAllSearchableFields(100, 900)`
 
-> There is not yet a simple direct field specification that can express what this method achieves.  So this method is still useful and needed.
+ There is not yet a simple direct field specification that can express what this method achieves.  So this method is still useful and needed.
 
 **getEra**:
 > gets the era field values from 045a, which contains a coded time period (see http://www.loc.gov/marc/bibliographic/bd045.html ).  When combined with a translation map provided by the SolrMarc code, values are end-user friendly.  For example:
-> > `composition_era_facet = custom, getEra, composition_era_map.properties`
 
-> This method is reads the era specification values and interpolates between them it is still useful and needed.  However it is *not implemented* in new SolrMarc's backward compatibility class SolrIndexer.  It is available in a downloadable java file that can be placed in the index_java directory.
+> `composition_era_facet = custom, getEra, composition_era_map.properties`
+
+ This method is reads the era specification values and interpolates between them it is still useful and needed.  However it is *not implemented* in new SolrMarc's backward compatibility class SolrIndexer.  It is available in a downloadable java file that can be placed in the index_java directory.
 
 **getFullTextUrls**:
 
@@ -112,7 +113,7 @@ This page may get out of date - the most complete information can be found in th
 
 > `linked_title_display = custom, getLinkedField(245abc)`
 
-> This method simply should not be used any more. Since the new index specification language supports prefixing a field specification with the special characters "LNK" which specifies that the original language version of the specified field should be used:
+ This method simply should not be used any more. Since the new index specification language supports prefixing a field specification with the special characters "LNK" which specifies that the original language version of the specified field should be used:
 
 > `linked_title_display = LNK245abc`
 
@@ -123,7 +124,7 @@ This page may get out of date - the most complete information can be found in th
 
 > Which would extract `“紫禁城宮殿”` and “Zi jin cheng gong dian” for the field `title_text`.
 
-> Similar to the getLinkedField method, this method simply should not be used any more. Since the new index specification language supports prefixing a field specification with the special characters "LNK" which specifies that the original language version of the specified field should be used:
+ Similar to the getLinkedField method, this method simply should not be used any more. Since the new index specification language supports prefixing a field specification with the special characters "LNK" which specifies that the original language version of the specified field should be used:
 
 > `linked_title_display = 245a:LNK245a`
 
@@ -153,7 +154,7 @@ This page may get out of date - the most complete information can be found in th
 
 > Create a Solr field containing the 245a (and 245b, if it exists, concatenated with a space between the two subfield values), with trailing punctuation removed.  Removed punctuation includes space, comma, slash, semicolon, colon, trailing period if it is preceded by at least three letters, and single square bracket characters if they are the start and/or end chars of the cleaned string
 
-> This method simply should not be used any more. Since the new index specification language supports a rich set of query modifiers, it is simple to achieve what the above described results.
+ This method simply should not be used any more. Since the new index specification language supports a rich set of query modifiers, it is simple to achieve what the above described results.
 
 title = 245ab, clean
 
@@ -162,7 +163,7 @@ title = 245ab, clean
 
 > NOTE: in your Solr schema.xml file, you'll want to ensure this field has the desired properties.  Do you want sorting to be case sensitive?  Do you want it to normalize diacritics?  Do you want it to remove preceding or trailing whitespace?  You may want to use the alphaOnlySort field type provided in the standard Solr schema.xml file.
 
-> This method simply should not be used any more. Since the new index specification language supports a rich set of query modifiers, it is simple to achieve what the above described results.
+ This method simply should not be used any more. Since the new index specification language supports a rich set of query modifiers, it is simple to achieve what the above described results.
 
 > `title_sort = 245a, clean, stripInd2, toLower, stripPunct, stripAccent`
 
@@ -181,6 +182,6 @@ title = 245ab, clean
 
 > The specific characters that are removed are: space, comma, slash, semicolon, colon, trailing period if it is preceded by at least three letters, and single square bracket characters if they are the start and/or end chars of the cleaned string.
 
-> This method simply should not be used any more. Since the new index specification language supports a rich set of query modifiers, it is simple to achieve what the above described results.
+ This method simply should not be used any more. Since the new index specification language supports a rich set of query modifiers, it is simple to achieve what the above described results.
 
 > ` title_display = 245a, clean`
