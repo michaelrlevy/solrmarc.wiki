@@ -22,8 +22,8 @@ The first set of specification modifier operators are only applicable to field-b
          cleanEnd  -     After all specified subfields are joined together, strip off 
                          trailing punctuation from the result.
 
-         cleanEach -     For each specified subfield strip off trailing punctuation, before
-                         joining the subfields together.
+         cleanEach -     For each specified subfield strip off trailing punctuation, 
+                         before joining the subfields together.
 
          stripAccent -   Strip all accent marks of all characters in the specified 
                          subfield(s) as they are built into a Solr field.
@@ -33,8 +33,8 @@ The first set of specification modifier operators are only applicable to field-b
                          consecutive spaces to one space.
 
          stripInd2 -     If the value of indicator 2 of the field is a digit greater than
-                         zero, strip off that many characters from the $a subfield as it is 
-                         added to the Solr field.  This removes so-called "non-filing" 
+                         zero, strip off that many characters from the $a subfield as it
+                         is added to the Solr field.  This removes so-called "non-filing" 
                          characters that shouldn't be used for sorting the item, 
                          removing, for instance, words such as "The " or "A " 
 
@@ -62,19 +62,19 @@ The first set of specification modifier operators are only applicable to field-b
 The second set of specification modifier operators are applicable to custom method specification as well as field-based specifications.
 
          unique -    If multiple, identical fields are generated, delete the duplicate 
-                     entries, sending only the unique values to Solr.  Note for field-based
-                     specifications this modifier is treated as the default value.
+                     entries, sending only the unique values to Solr.  Note for field-
+                     based specifications this modifier is treated as the default value.
          
-         notunique - If multiple identical fields are generated, keep them all and send all
-                     of them to Solr. This would be useful for field-based specifications
-                     where "unique" is the default.
+         notunique - If multiple identical fields are generated, keep them all and send 
+                     all of them to Solr. This would be useful for field-based 
+                     specifications where "unique" is the default.
 
          first -     If multiple fields are generated, only use the first one to create a 
-                     field for Solr. This is useful when the Solr field being constructed is
-                     not multi-valued.
+                     field for Solr. This is useful when the Solr field being constructed 
+                     is not multi-valued.
 
-         notfirst - If multiple fields are generated, delete the first one and use the rest
-                    to create a fields for Solr. 
+         notfirst - If multiple fields are generated, delete the first one and use the 
+                    rest to create a fields for Solr. 
 
          all -      If multiple fields are generated send them all to Solr.  This is the 
                     default operation.  This modifier is only supported for backwards-
@@ -89,9 +89,9 @@ The second set of specification modifier operators are applicable to custom meth
          sort(length, asc) - Sort all of the fields that are generated in ascending order
                              based on the length of the field.
 
-         DeleteRecordIfFieldEmpty - Special purpose operator.  If the specification generates
-                                    no fields for the current record, then cause the record 
-                                    to be deleted. 
+         DeleteRecordIfFieldEmpty - Special purpose operator.  If the specification 
+                                    generates no fields for the current record, then 
+                                    cause the record to be deleted. 
 
 Some of the above operators have mutually exclusive meanings of each other, so consequently only one such operator can be used on a given index specification.
 
