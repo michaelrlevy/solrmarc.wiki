@@ -1,29 +1,30 @@
 The previous version of SolrMarc supported a couple of specification modifier operators, `first`, `join`, `all`, and the special purpose operator `deleteRecordIfFieldEmpty`   This new version adds many more specification modifiers.  They are listed below with a description of what they do:
 
 The first set of specification modifier operators are only applicable to field-based specifications.  
-         join(" : ")  -  Join all specified subfields of a given field in a single Solr 
+         
+     join(" : ")  -  Join all specified subfields of a given field in a single Solr 
                          field, using the provided string as a separator between each 
                          subfield.  If more than one subfield code is specified then 
                          this is the default operation, with a single space as the default 
                          separator string.
          
-         separate  -     For each specified subfield of a given field, generate a separate
-                         Solr field.  If only a single subfield is specified, then this is
-                         the default operation.                
+      separate  -     For each specified subfield of a given field, generate a separate
+                      Solr field.  If only a single subfield is specified, then this is
+                      the default operation.                
 
-         substring(start, end) - After extracting data from the specified subfield(s) 
-                         extract a substring of the result from offset 'start' to offset
-                         'end-1'.
+      substring(start, end) - After extracting data from the specified subfield(s) 
+                      extract a substring of the result from offset 'start' to offset
+                      'end-1'.
 
-         untrimmed -     As each specified subfield is extracted, _do not_ strip off 
-                         leading and trailing spaces. The default is to always strip off 
-                         leading and trailing spaces.
+      untrimmed -     As each specified subfield is extracted, _do not_ strip off 
+                      leading and trailing spaces. The default is to always strip off 
+                      leading and trailing spaces.
 
-         cleanEnd  -     After all specified subfields are joined together, strip off 
-                         trailing punctuation from the result.
+      cleanEnd  -     After all specified subfields are joined together, strip off 
+                      trailing punctuation from the result.
 
-         cleanEach -     For each specified subfield strip off trailing punctuation, 
-                         before joining the subfields together.
+      cleanEach -     For each specified subfield strip off trailing punctuation, 
+                      before joining the subfields together.
 
          stripAccent -   Strip all accent marks of all characters in the specified 
                          subfield(s) as they are built into a Solr field.
