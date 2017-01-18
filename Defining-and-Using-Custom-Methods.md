@@ -1,0 +1,27 @@
+### Defining Custom Methods
+
+The previous version of SolrMarc provided several pre-defined custom indexing methods that are described on [this Wiki page](https://github.com/solrmarc/solrmarc/wiki/Predefined-Custom-Methods)
+
+It also allowed users to create their own custom indexing methods, and reference them in their index specification.   However the way such methods needed to be created made them a little cumbersome and convoluted to create.  You either needed to create a new class that extended the class SolrIndexer, containing _all_ of your custom methods, and then use the complicated ant-based build system to generate a local project that could then compile this custom class, or you needed to create a separate project containing your custom methods, and compile them into a stand-alone Java jar library and then reference this jar in your config.properties file.   
+
+Consequently many users instead decided to rely on the custom indexing scripts written in the Java-like scripting language: Beanshell, which worked, but such methods are somewhat harder to debug, and are also somewhat slower than compiled Java code would be.   
+
+### The New Way
+This new version of SolrMarc adds a new, easy way of adding custom indexing methods that can then be referenced in your index specification.  You simply create a java source file for a class that contains one or more public methods that accept a org.marc4j.marc.Record object as a parameter, plus zero or more String objects as parameters, and that returns a String or a Collection<String>  For instance:
+
+     public Collection<String> getFieldMatchingPattern(org.marc4j.marc.Record record, String pattern)
+     {
+         Collection<String> result = new ArrayList<String>();
+         List<VariableField> matches = record.find(pattern);         
+         for (VariableField vf : matches)
+         {
+             result.add(vf.toString());
+         }
+     }
+ 
+This method could then be referenced in the index specification as follows:
+
+     field_match = custom, getFieldMatchingPattern("[Jj]efferson")
+
+which would add a Solr field named `field_match` containing the entire MARC field, if the MARC field contains either `Jefferson` or `jefferson`
+
