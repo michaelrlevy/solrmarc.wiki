@@ -7,21 +7,52 @@ It also allowed users to create their own custom indexing methods, and reference
 Consequently many users instead decided to rely on the custom indexing scripts written in the Java-like scripting language: Beanshell, which worked, but such methods are somewhat harder to debug, and are also somewhat slower than compiled Java code would be.   
 
 ### The New Way
-This new version of SolrMarc adds a new, easy way of adding custom indexing methods that can then be referenced in your index specification.  You simply create a java source file for a class that contains one or more public methods that accept a org.marc4j.marc.Record object as a parameter, plus zero or more String objects as parameters, and that returns a String or a Collection<String>  For instance:
+This new version of SolrMarc adds a new, easy way of adding custom indexing methods that can then be referenced in your index specification.  You simply create a java source file for a class that contains one or more public methods that accept a org.marc4j.marc.Record object as a parameter, plus zero or more String objects as parameters, and that returns a String or a Collection<String>  For instance, create a file named MyCustomClass.java like this:
+     
+     import java.util.Collection;
+     import java.util.ArrayList;
+     import org.marc4j.marc.Record;
+     import org.marc4j.marc.VariableField;
 
-     public Collection<String> getFieldMatchingPattern(org.marc4j.marc.Record record, String pattern)
+     public class MyCustomClass
      {
-         Collection<String> result = new ArrayList<String>();
-         List<VariableField> matches = record.find(pattern);         
-         for (VariableField vf : matches)
+         public Collection<String> getFieldMatchingPattern(org.marc4j.marc.Record record, String pattern)
          {
-             result.add(vf.toString());
-         }
-     }
- 
-This method could then be referenced in the index specification as follows:
+              Collection<String> result = new ArrayList<String>();
+              List<VariableField> matches = record.find(pattern);         
+              for (VariableField vf : matches)
+              {
+                  result.add(vf.toString());
+              }
+          }
+      }
+
+and then simply place that file in the index_java/src directory for your installation.   All java source files found there will be compiled dynamically when SolrMarc is run, and the resulting class files will be added to the programs classpath for use in that run of SolrMarc.
+
+Note: To use this new feature which dynamically compiles custom indexing methods, you must have a Java Development Kit(JDK) installed, not just the usual Java Runtime Environment(JRE).  If you do not have a JDK, you'll receive an error message stating:
+
+     Java environment at JAVA_HOME = /directory/containing/java/bin  does not have a Java compiler.
+     Any custom mixin routines will not be compiled and will not be available.
+
+One way to determine whether you have a JDK installed is to type type command: `javac -v`
+
+### Using Custom Methods
+
+This above method could then be referenced in the index specification as follows:
+
+     field_match = custom(MyCustomClass), getFieldMatchingPattern("[Jj]efferson")
+
+which would add a Solr field named `field_match` containing the entire MARC field, if the MARC field contains either `Jefferson` or `jefferson`
+
+You can also have multiple different index specifications for different fields that use the same custom indexing method and merely invoke it with different parameters.
+
+Additionally if there is no other custom indexing method with the same name, you can omit the class name after the `custom` keyword:
 
      field_match = custom, getFieldMatchingPattern("[Jj]efferson")
 
-which would add a Solr field named `field_match` containing the entire MARC field, if the MARC field contains either `Jefferson` or `jefferson`
+Furthermore if the name of the custom indexing method starts with the letters `get` or `extract` you can further shorten the way in which you reference it as follows:
+
+     field_match = getFieldMatchingPattern("[Jj]efferson")
+
+     
 
