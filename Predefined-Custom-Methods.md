@@ -21,17 +21,17 @@ This page may get out of date - the most complete information can be found in th
 
 > Or, if you needed to be sure that only alphabetic subfields would be included:
 
-> ` author_person_search = custom, getAllSubfields(100[a-z]:700[a-z],  " ") `
+> `author_person_search = custom, getAllSubfields(100[a-z]:700[a-z],  " ") `
 
  This method is now entirely unnecessary.  To implement the two examples above you can do the following (respectively):
 
-> ` author_person_search = 100:700
+> `author_person_search = 100:700`
 
-> ` author_person_search = 100[a-z]:700[a-z]
+> `author_person_search = 100[a-z]:700[a-z]`
 
- Or if you need something other than the default subfield seperator of " " 
+ Or if you need something other than the default subfield seperator of " "` 
 
-> ` author_person_search = 100[a-z]:700[a-z], join(" : ")
+> `author_person_search = 100[a-z]:700[a-z], join(" : ")`
 
 **getAllAlphaSubfields(fieldSpec)**:
 > For _each_ occurrence of a MARC field in the `fieldSpec` list, concatenate all alphabetic subfield contents, using a space separator.
@@ -59,7 +59,7 @@ This page may get out of date - the most complete information can be found in th
 
 > `title_uniform_display = custom, getAllAlphaSubfields(130:240), first`
 
-> `title_uniform_display = 130[a-z]:240[a-z], first)`
+> `title_uniform_display = 130[a-z]:240[a-z], first`
 
 **getAllAlphaExcept(fieldSpec)**:
 > For _each_ occurrence of a MARC field in the `fieldSpec` list, concatenate the alphabetic subfield contents _except_ the ones specified, using a space separator.
@@ -98,14 +98,14 @@ This page may get out of date - the most complete information can be found in th
 
 > gets the URLs for the full text of a resource described by the MARC record.
 > For each MARC 856 field,
-> > if the second indicator is 0, _each_ subfield u is added to the Solr document.
-> > if the second indicator is 2, no value is added to the Solr document.
-> > otherwise, subfields 3 and z are examined.  If _none_ of the following text is present, then subfield u is added to the Solr document
+> if the second indicator is 0, _each_ subfield u is added to the Solr document.
+> if the second indicator is 2, no value is added to the Solr document.
+> otherwise, subfields 3 and z are examined.  If _none_ of the following text is present, then subfield u is added to the Solr document
       * abstract
       * description
       * sample text
       * table of contents
-> > `url_fulltext = custom, getFullTextUrls`
+> `url_fulltext = custom, getFullTextUrls`
 
 **getLinkedField(fieldSpec)**:
 
@@ -130,10 +130,10 @@ This page may get out of date - the most complete information can be found in th
 
 **getSortableAuthor**:
 > A sortable author value is added to the Solr document.  This value is a string containing the concatenated values of:
-    1. the main entry author, if there is one (fields 100, 110 or 111)
-> > 2. the main entry uniform title (240), if there is one - not including non-filing chars as noted in 2nd indicator of the 240
-> > followed by
-> > 3. the 245 title, not including non-filing chars as noted in ind 2 of the 245
+>  1. the main entry author, if there is one (fields 100, 110 or 111)
+>  2. the main entry uniform title (240), if there is one - not including non-filing chars as noted in 2nd indicator of the 240
+>  followed by
+>  3. the 245 title, not including non-filing chars as noted in ind 2 of the 245
 
 
 > NOTE: in your Solr schema.xml file, you'll want to ensure this field has the desired properties.  Do you want sorting to be case sensitive?  Do you want it to normalize diacritics?  Do you want it to remove preceding or trailing whitespace?  You may want to use the alphaOnlySort field type provided in the standard Solr schema.xml file.
@@ -141,9 +141,9 @@ This page may get out of date - the most complete information can be found in th
 **getSupplUrls**:
 > gets the URLs for the full text of a resource described by the MARC record.
 > For each MARC 856 field,
-> > if the second indicator is 0, no value is added to the Solr document.
-> > if the second indicator is 2, _each_ subfield u is added to the Solr document.
-> > otherwise, subfields 3 and z are examined.  If _any_ of the following text is present, then subfield u is added to the Solr document
+> if the second indicator is 0, no value is added to the Solr document.
+> if the second indicator is 2, _each_ subfield u is added to the Solr document.
+> otherwise, subfields 3 and z are examined.  If _any_ of the following text is present, then subfield u is added to the Solr document
       * abstract
       * description
       * sample text
