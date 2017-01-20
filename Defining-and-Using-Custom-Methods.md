@@ -27,16 +27,16 @@ This new version of SolrMarc adds a new, easy way of adding custom indexing meth
           }
       }
 
-and then simply place that file in the index_java/src directory for your installation.   All java source files found there will be compiled dynamically when SolrMarc is run, and the resulting class files will be added to the programs classpath for use in that run of SolrMarc.
+and then simply place that file in the index_java/src directory for your installation.   All java source files found there will be compiled dynamically when SolrMarc is run, and the resulting class files will be added to the program's classpath for use in that run of SolrMarc.
 
-Note: To use this new feature which dynamically compiles custom indexing methods, you must have a Java Development Kit(JDK) installed, not just the usual Java Runtime Environment(JRE).  If you do not have a JDK, you'll receive an error message stating:
+Note: To use this new feature which dynamically compiles custom indexing methods, you _must_ have a Java Development Kit(JDK) installed, not just the usual Java Runtime Environment(JRE).  If you do not have a JDK, you'll receive an error message stating:
 
-     Java environment at JAVA_HOME = /directory/containing/java/bin  does not have a Java compiler.
+     Java environment at JAVA_HOME = /directory/containing/java  does not have a Java compiler.
      Any custom mixin routines will not be compiled and will not be available.
 
-One way to determine whether you have a JDK installed is to type type command: `javac -v`
+One way to determine whether you have a JDK installed is to type type command: `javac -version`
 
-### Using Custom Methods
+### Using Custom Index Methods
 
 This above method could then be referenced in the index specification as follows:
 
@@ -55,4 +55,38 @@ Furthermore if the name of the custom indexing method starts with the letters `g
      field_match = getFieldMatchingPattern("[Jj]efferson")
 
      
+### Creating Custom Mapping Methods
 
+Similar to the above, you can also create a custom mapping method, which could be used to "map" data that had already been extracted through some other method.  The custom mapping method _must_ accept a Collection<String> as the first parameter, followed by zero or more String objects as parameters, and _must_ return a Collection<String>.
+
+     import java.util.Collection;
+     import java.util.ArrayList;
+     import org.marc4j.marc.Record;
+     import org.marc4j.marc.VariableField;
+
+     public class MyCustomClass
+     {
+         public Collection<String> mapFieldMatchingPattern(Collection<String> extractedValues, 
+                                                           String pattern, String replace)
+         {
+              Collection<String> result = new ArrayList<String>();
+              for (String value : extractedValues)
+              {
+                  String newValue = value.replaceAll(pattern, replace);
+                  if (!newValue.equals(value))
+                  {
+                      result.add(newValue);
+                  }
+              }
+          }
+      }
+
+Note that you can define more than one custom index method and/or more than one custom mapping method in the same class.   All of the public index methods and public mapping methods will be made available for use when the class containing them is compiled.
+
+### Using Custom Mapping Methods
+
+This above method could then be referenced in the index specification as follows:
+
+     field_match = 100a, custom_map(MyCustomClass, mapFieldMatchingPattern("[Jj]efferson", "JEFFERSON"))
+
+which would add a Solr field named `field_match` containing the entire MARC field, if the MARC field contains either `Jefferson` or `jefferson`
