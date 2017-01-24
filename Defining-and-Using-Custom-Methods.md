@@ -7,7 +7,7 @@ It also allowed users to create their own custom indexing methods, and reference
 Consequently many users instead decided to rely on the custom indexing scripts written in the Java-like scripting language: Beanshell, which worked, but such methods are somewhat harder to debug, and are also somewhat slower than compiled Java code would be.   
 
 ### The New Way
-This new version of SolrMarc adds a new, easy way of adding custom indexing methods that can then be referenced in your index specification.  You simply create a java source file for a class that contains one or more public methods that accept a org.marc4j.marc.Record object as a parameter, plus zero or more String objects as parameters, and that returns a String or a Collection<String>  For instance, create a file named MyCustomClass.java like this:
+This new version of SolrMarc adds a new, easy way of adding custom indexing methods that can then be referenced in your index specification.  You simply create a java source file for a class that contains one or more public methods that accept a org.marc4j.marc.Record object as a parameter, plus zero or more String objects as parameters, and that returns a String or a Collection&lt;String&gt;   For instance, create a file named MyCustomClass.java like this:
      
      import java.util.Collection;
      import java.util.ArrayList;
@@ -57,7 +57,7 @@ Furthermore if the name of the custom indexing method starts with the letters `g
      
 ### Creating Custom Mapping Methods
 
-Similar to the above, you can also create a custom mapping method, which could be used to "map" data that had already been extracted through some other method.  The custom mapping method _must_ accept a Collection<String> as the first parameter, followed by zero or more String objects as parameters, and _must_ return a Collection<String>.
+Similar to the above, you can also create a custom mapping method, which could be used to "map" data that had already been extracted through some other method.  The custom mapping method _must_ accept a Collection&lt;String&gt; as the first parameter, followed by zero or more String objects as parameters, and _must_ return a Collection&lt;String&gt;.
 
      import java.util.Collection;
      import java.util.ArrayList;
