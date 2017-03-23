@@ -21,4 +21,12 @@ In addition to the values that can be specified via the above command-line optio
              Number of parallel threads to use for sending data to Solr (defaults to 4)
      -DrunInEclipse=true            
              Solely for debugging shutdown hooks in Eclipse
- 
+     -Dsolrmarc.track.solr.progress=<true|false>
+             whether to output a progress message at the end of each chunk of records 
+             sent to Solr (defaults to  false)
+     -Dsolrmarc.method.report=<true|false>
+             whether to output a summary of how much time each indexing spec consumed  
+             (defauls to false)
+     -Dsolrmarc.indexer.chunksize=<int>
+             the number of records to include in a single chunk of records being 
+             sent to Solr (defaults to  640)
