@@ -177,3 +177,11 @@ which will discard the first 035 field from above, and then map the second field
 Similarly, if you want to trim off everything following the initial letters of an LC call number, you could use the following pattern map:
 
 > `pattern_map.call_num.pattern_0 = ([A-Za-z]*).*=>$1`
+
+### Pattern Map Modifiers ###
+
+There are three special values available which can be used as the last entry in a pattern map to modify the mapping behavior:
+
+  * filter = filter the output based on the patterns in the map
+  * keepRaw = if an input value is not matched by any of the patterns in the map, retain its original raw value in the output.
+  * matchAll = apply each pattern in succession to the input string (i.e. apply pattern_0 to the input string, then apply pattern_1 to the output of pattern_0, etc., etc.)
