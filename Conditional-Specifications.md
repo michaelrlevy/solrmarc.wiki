@@ -22,7 +22,7 @@ this adds the contents of the `245 a` and `b` subfields only if the record is a 
 
 This will check whether an item is a video (with character 6 of the leader being "g" and position 33 of field 008 being 'v') if it is, it will check characters 18 through 20 of field 008, and if they are numeric, extract the value as the runtime of the video.
 
-Lastly, note that the following specification only applies the condition to the second field specification:
+Note that the following specification only applies the condition to the second field specification:
 
      publication_date = 260c:264c ? (ind2 == 1 || ind2 == 4)
 
@@ -31,3 +31,16 @@ If you want the same conditional expression to be applied to several field speci
      subject_text = {600[a-z]:650[a-z]}?(ind2!=7||(ind2 == 7 && $2 matches "fast|lcsh|tgn|aat"))
 
 this checks whether a given subject corresponds to a desired subject classification scheme.
+
+Let's say now you would like to creates a field that contains the 7th character of the leader, but only if 852$b is "ebook"
+     test_string1 = 000[6]?(852 $b matches "ebook")
+
+However, you really want that field to contain a human friendly string. You can apply a map in the normal way:
+
+     test_string2 = 000[6]?(852 $b matches "ebook"), (map.format) 
+
+So that if you have this format mapping:
+
+     map.format.t = Manuscript language material
+
+The result for a field where 852$b is "ebook" and the 7th leader character is "t" will be that test_string2 will be populated with "Manuscript language material"
