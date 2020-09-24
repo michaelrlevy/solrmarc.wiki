@@ -33,6 +33,7 @@ If you want the same conditional expression to be applied to several field speci
 this checks whether a given subject corresponds to a desired subject classification scheme.
 
 Let's say now you would like to creates a field that contains the 7th character of the leader, but only if 852$b is "ebook"
+
      test_string1 = 000[6]?(852 $b matches "ebook")
 
 However, you really want that field to contain a human friendly string. You can apply a map in the normal way:
